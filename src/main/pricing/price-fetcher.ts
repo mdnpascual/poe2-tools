@@ -1,4 +1,5 @@
 import https from "https";
+import type { ClientRequest } from "http";
 
 export interface PriceEntry {
   name: string;
@@ -6,8 +7,8 @@ export interface PriceEntry {
   divineValue: number;
 }
 
-const BASE_URL = "https://poe2scout.com/api/poe2";
-const LEAGUE = "Runes of Aldur";
+const BASE_URL = "https://api.poe2scout.com/poe2";
+const REQUEST_TIMEOUT_MS = 15_000;
 let priceCache: PriceEntry[] = [];
 let refreshTimer: ReturnType<typeof setInterval> | null = null;
 
@@ -22,19 +23,34 @@ function httpGet(url: string): Promise<any> {
       let data = "";
       res.on("data", (chunk) => (data += chunk));
       res.on("end", () => { try { resolve(JSON.parse(data)); } catch (e) { reject(e); } });
-    }).on("error", reject);
+    }).on("error", reject).setTimeout(REQUEST_TIMEOUT_MS, function (this: ClientRequest) {
+      this.destroy(new Error(`Request timed out: ${url}`));
+    });
   });
 }
 
+export interface League {
+  Value: string;
+  DivinePrice: number; // in exalts
+  IsCurrent: boolean;
+}
+
+/** Get the current softcore league from poe2scout. Throws if it can't be determined. */
+export async function fetchCurrentLeague(): Promise<League> {
+  const json = await httpGet(`${BASE_URL}/Leagues`);
+  const leagues: League[] = Array.isArray(json) ? json : json.value || [];
+  // The hardcore variant ("HC <name>") is flagged as current too
+  const league = leagues.find((l) => l.IsCurrent && !l.Value.startsWith("HC ") && l.Value !== "Hardcore");
+  if (!league) throw new Error("No current league found");
+  return league;
+}
+
 async function fetchItems(): Promise<PriceEntry[]> {
-  // Get league info for divine price (in exalts)
-  const leagueJson = await httpGet(`${BASE_URL}/Leagues`);
-  const leagueList: { Value: string; DivinePrice: number; IsCurrent: boolean }[] = Array.isArray(leagueJson) ? leagueJson : leagueJson.value || leagueJson;
-  const league = leagueList.find((l) => l.IsCurrent) || leagueList.find((l) => l.Value === LEAGUE);
-  const divineInExalts = league?.DivinePrice || 400;
+  const league = await fetchCurrentLeague();
+  const divineInExalts = league.DivinePrice || 400;
 
   // Get all items (prices in exalts)
-  const url = `${BASE_URL}/Leagues/${encodeURIComponent(league?.Value || LEAGUE)}/Items`;
+  const url = `${BASE_URL}/Leagues/${encodeURIComponent(league.Value)}/Items`;
   const itemsJson = await httpGet(url);
   const itemList: { Text: string; CurrentPrice: number }[] = Array.isArray(itemsJson) ? itemsJson : itemsJson.value || itemsJson;
 
