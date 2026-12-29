@@ -68,6 +68,22 @@ contextBridge.exposeInMainWorld("api", {
   getCaptureData: () => ipcRenderer.invoke("get-capture-data"),
   applyCaptureOverlay: (data: any) => ipcRenderer.send("capture-overlay-apply", data),
   cancelCaptureOverlay: () => ipcRenderer.send("capture-overlay-cancel"),
+  // Affix scanner
+  getScannerState: () => ipcRenderer.invoke("get-scanner-state"),
+  toggleScanner: () => ipcRenderer.send("toggle-scanner"),
+  setScannerVolume: (volume: number) => ipcRenderer.send("set-scanner-volume", volume),
+  testScannerAlarm: () => ipcRenderer.send("test-scanner-alarm"),
+  onScannerState: (cb: (state: any) => void) => {
+    const listener = (_e: unknown, state: any) => cb(state);
+    ipcRenderer.on("scanner-state", listener);
+    return () => { ipcRenderer.removeListener("scanner-state", listener); };
+  },
+  onScannerOverlay: (cb: (data: any) => void) => {
+    ipcRenderer.on("scanner-overlay", (_e, data) => cb(data));
+  },
+  onScannerSound: (cb: (volume: number) => void) => {
+    ipcRenderer.on("scanner-sound", (_e, volume) => cb(volume));
+  },
   // Auto-updater
   getUpdateInfo: () => ipcRenderer.invoke("get-update-info"),
   updateInstall: () => ipcRenderer.send("update-install"),

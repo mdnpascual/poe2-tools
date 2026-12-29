@@ -46,6 +46,8 @@ import {
   VERISIUM_SKILLS,
   VERISIUM_SUPPORTS,
 } from "./pricing/verisium-trade";
+import { AffixScanner, ScannedItem } from "./scanner/affix-scanner";
+import { releaseItemCopy } from "./automation/input";
 import { initAutoUpdater, checkForUpdates } from "./auto-updater";
 // WIP module — conditionally loaded from src/private
 let isWipKeyValid: (() => boolean) | null = null;
@@ -72,12 +74,15 @@ let sortBatchSize = savedSettings.sortBatchSize ?? 24;
 let buffConfig: BuffConfig = savedSettings.buffConfig;
 let poesessid: string = savedSettings.poesessid ?? "";
 let lmsModel: string = savedSettings.lmsModel ?? "lightonocr-2-1b";
+let scannerVolume: number = savedSettings.scannerVolume;
+let affixScanner: AffixScanner | null = null;
+let lastScannedItem: ScannedItem | null = null;
 let sortResumeResolve: (() => void) | null = null;
 let captureOverlayWindow: BrowserWindow | null = null;
 const buffTracker = new BuffTracker();
 
 function persistSettings() {
-  saveSettings({ currencyConfig, actionDelay, sortDelay, sortBatchSize, buffConfig, poesessid, lmsModel });
+  saveSettings({ currencyConfig, actionDelay, sortDelay, sortBatchSize, buffConfig, poesessid, lmsModel, scannerVolume });
 }
 
 let hudWindow: BrowserWindow | null = null;
@@ -126,6 +131,8 @@ function createHudWindow() {
       preload: getPreloadPath(),
       contextIsolation: true,
       nodeIntegration: false,
+      // The affix alarm plays here, and this window never receives a user gesture
+      autoplayPolicy: "no-user-gesture-required",
     },
   });
 
@@ -273,6 +280,44 @@ async function toggleBuffTracker() {
     });
     console.log("Buff alarm enabled");
   }
+}
+
+function getScannerState() {
+  return { active: affixScanner?.isActive ?? false, volume: scannerVolume, lastItem: lastScannedItem };
+}
+
+function sendScannerState() {
+  const state = getScannerState();
+  hudWindow?.webContents.send("scanner-state", state);
+  settingsWindow?.webContents.send("scanner-state", state);
+}
+
+function createAffixScanner() {
+  affixScanner = new AffixScanner(monitor, {
+    onActiveChange: (active) => {
+      console.log(`Affix scanner ${active ? "enabled" : "disabled"}`);
+      sendScannerState();
+    },
+    onItem: (item, cursor) => {
+      lastScannedItem = item;
+      sendScannerState();
+      if (!item.alarm) {
+        hudWindow?.webContents.send("scanner-overlay", null);
+        return;
+      }
+      hudWindow?.webContents.send("scanner-sound", scannerVolume);
+      hudWindow?.webContents.send("scanner-overlay", {
+        x: (cursor.x - monitor.x) / monitor.scaleFactor,
+        y: (cursor.y - monitor.y) / monitor.scaleFactor,
+        affixes: item.modifiers
+          .filter((m) => m.verdict === "match")
+          .map(({ tier, lines }) => ({ tier, lines })),
+      });
+    },
+    onClear: () => {
+      hudWindow?.webContents.send("scanner-overlay", null);
+    },
+  });
 }
 
 let isQuitting = false;
@@ -491,6 +536,7 @@ function isCancelled(): boolean {
 let lastDetection: GridDetectionResult | null = null;
 
 async function runMovementTest() {
+  affixScanner?.stop();
   cancelMacro = false;
 
   // Step 1: Detect stash tab type
@@ -561,6 +607,7 @@ async function runMovementTest() {
 }
 
 async function runSort(mode: SortMode) {
+  affixScanner?.stop();
   cancelMacro = false;
   console.log(`=== Starting Sort (${mode}) ===`);
 
@@ -617,6 +664,7 @@ async function runSort(mode: SortMode) {
 }
 
 async function runShiftInsert() {
+  affixScanner?.stop();
   cancelMacro = false;
   console.log("=== Starting Shift-Insert ===");
 
@@ -673,6 +721,7 @@ app.whenReady().then(() => {
   createHudWindow();
   createSettingsWindow();
   startHook();
+  createAffixScanner();
   startPriceFetcher();
   loadCurrencyMap();
   initAutoUpdater(getPreloadPath, getRendererURL);
@@ -699,6 +748,22 @@ app.whenReady().then(() => {
 
   // F6: stash shift-insert
   globalShortcut.register("F6", runShiftInsert);
+
+  // F9: toggle affix scanner
+  globalShortcut.register("F9", () => affixScanner?.toggle());
+
+  ipcMain.handle("get-scanner-state", () => getScannerState());
+
+  ipcMain.on("toggle-scanner", () => affixScanner?.toggle());
+
+  ipcMain.on("set-scanner-volume", (_e, volume: number) => {
+    scannerVolume = Math.min(1, Math.max(0, volume));
+    persistSettings();
+  });
+
+  ipcMain.on("test-scanner-alarm", () => {
+    hudWindow?.webContents.send("scanner-sound", scannerVolume);
+  });
 
   ipcMain.on("dismiss-price-overlay", () => {
     priceOverlayWindow?.hide();
@@ -772,6 +837,7 @@ app.whenReady().then(() => {
   let cancelWipScan = false;
 
   ipcMain.handle("start-wip-scan", async (_e, selectedItem: string, fullScan?: boolean) => {
+    affixScanner?.stop();
     cancelWipScan = false;
     try {
       const { ensureLmsReady } = require("../private/wip/lms");
@@ -881,6 +947,7 @@ app.whenReady().then(() => {
   });
 
   ipcMain.on("resume-sort", () => {
+    affixScanner?.stop();
     if (sortResumeResolve) {
       const resolve = sortResumeResolve;
       sortResumeResolve = null;
@@ -1068,5 +1135,6 @@ app.on("before-quit", () => {
 });
 
 app.on("will-quit", () => {
+  releaseItemCopy();
   globalShortcut.unregisterAll();
 });

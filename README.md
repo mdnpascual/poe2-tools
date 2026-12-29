@@ -5,6 +5,7 @@ A collection of automation and utility tools for Path of Exile 2. Built with Ele
 **Hotkeys:**
 - `Ctrl+F12` — Toggle settings window
 - `Ctrl+F10` — Run waystone macro
+- `F9` — Toggle affix scanner
 - `F8` — Toggle buff tracker
 - `F7` — Price check reward panel
 - `F6` — Stash shift-insert
@@ -51,9 +52,15 @@ https://github.com/user-attachments/assets/8eed2570-5e5c-48e4-ab6a-a0a401478508
 
 ## Scanner
 
-> ⚠ **This feature is not yet implemented.** Planned for a future release.
+Plays a sound and lists the matching affixes when you hover an item with enough good modifiers. Press F9 to turn it on, then sweep the mouse over your stash.
 
-Will scan items in your stash against a GraphQL endpoint to identify high-value items based on affix combinations and base types.
+- Copies the hovered item once each time the mouse stops on something new, and only while PoE2 is focused
+- Counts desirable affixes at Tier 2 or better: magic items need 2, rare items need 3 (jewels need 1 and 2)
+- The Scanner tab shows every modifier of the last item and why it did or didn't count
+- Turns itself off when another macro starts
+- The affix lists live in `src/main/scanner/affix-rules.json`
+
+Scanning replaces whatever is on your clipboard. English game client only.
 
 //TODO: ADD VIDEO EXPLAINING THE FEATURE
 

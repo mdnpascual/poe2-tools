@@ -26,6 +26,8 @@ export interface AppSettings {
   buffConfig: BuffConfig;
   poesessid: string;
   lmsModel: string;
+  /** Affix alarm volume, 0 to 1 */
+  scannerVolume: number;
 }
 
 const settingsPath = path.join(app.getPath("userData"), "settings.json");
@@ -52,6 +54,7 @@ const defaults: AppSettings = {
   },
   poesessid: "",
   lmsModel: "lightonocr-2-1b",
+  scannerVolume: 0.5,
 };
 
 export function loadSettings(): AppSettings {

@@ -8,7 +8,7 @@ import https from "https";
 import fs from "fs";
 import path from "path";
 import { app } from "electron";
-import { getPriceCache } from "./price-fetcher";
+import { fetchCurrentLeague, getPriceCache } from "./price-fetcher";
 
 // --- Gem Lists ---
 
@@ -48,7 +48,6 @@ export const VERISIUM_SUPPORTS: string[] = [
   "Healing Runes",
 ];
 
-const LEAGUE = "Runes of Aldur";
 const API_BASE = "https://www.pathofexile.com";
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const STATIC_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 1 week
@@ -160,6 +159,7 @@ export interface VerisiumStatus {
 interface CacheFile {
   timestamp: number;
   sessionId: string;
+  league?: string; // missing in caches written by older versions
   prices: Record<string, VerisiumPrice | null>;
 }
 
@@ -289,6 +289,7 @@ export async function startVerisiumFetcher(sessionId: string): Promise<void> {
   }
   if (isFetching) return;
 
+  const league = await getLeagueName();
   const cachePath = getCachePath();
 
   // Try loading from cache
@@ -298,6 +299,7 @@ export async function startVerisiumFetcher(sessionId: string): Promise<void> {
       if (
         data.sessionId === sessionId &&
         Date.now() - data.timestamp < CACHE_TTL_MS &&
+        (!league || data.league === league) &&
         data.prices &&
         Object.keys(data.prices).length > 0
       ) {
@@ -313,7 +315,7 @@ export async function startVerisiumFetcher(sessionId: string): Promise<void> {
   }
 
   // Fetch fresh prices
-  await fetchAllPrices(sessionId);
+  await fetchAllPrices(sessionId, league);
 }
 
 /**
@@ -329,12 +331,14 @@ export async function updateSessionId(sessionId: string): Promise<void> {
   if (isFetching) return;
 
   // Skip refetch if cache is still fresh and valid
+  const league = await getLeagueName();
   const cachePath = getCachePath();
   try {
     if (fs.existsSync(cachePath)) {
       const data: CacheFile = JSON.parse(fs.readFileSync(cachePath, "utf-8"));
       if (
         Date.now() - data.timestamp < CACHE_TTL_MS &&
+        (!league || data.league === league) &&
         data.prices &&
         Object.keys(data.prices).length > 0 &&
         currentStatus.valid !== false
@@ -348,10 +352,20 @@ export async function updateSessionId(sessionId: string): Promise<void> {
     }
   } catch {}
 
-  await fetchAllPrices(sessionId);
+  await fetchAllPrices(sessionId, league);
 }
 
 // --- Internal ---
+
+/** Current league name, or null if the lookup failed. */
+async function getLeagueName(): Promise<string | null> {
+  try {
+    return (await fetchCurrentLeague()).Value;
+  } catch (e) {
+    console.error("[verisium-trade] League lookup failed:", e);
+    return null;
+  }
+}
 
 function getCachePath(): string {
   return path.join(app.getPath("userData"), "verisium-price-cache.json");
@@ -435,6 +449,7 @@ function httpsRequest(
 
 async function searchGem(
   sessionId: string,
+  league: string,
   gemName: string,
   isSkill: boolean,
   searchRateLimiter: RateLimiter,
@@ -442,7 +457,7 @@ async function searchGem(
 ): Promise<VerisiumPrice | null> {
   const headers = buildHeaders(sessionId);
   const body = buildSearchBody(gemName, isSkill);
-  const searchUrl = `${API_BASE}/api/trade2/search/poe2/${encodeURIComponent(LEAGUE)}`;
+  const searchUrl = `${API_BASE}/api/trade2/search/poe2/${encodeURIComponent(league)}`;
 
   // Wait for search rate limit
   await searchRateLimiter.waitBeforeRequest();
@@ -519,7 +534,13 @@ async function searchGem(
   };
 }
 
-async function fetchAllPrices(sessionId: string): Promise<void> {
+async function fetchAllPrices(sessionId: string, league: string | null): Promise<void> {
+  // Re-check: another call may have started while the league was being looked up
+  if (isFetching) return;
+  if (!league) {
+    setStatus({ state: "error", progress: "Could not determine current league" });
+    return;
+  }
   isFetching = true;
   const searchRateLimiter = new RateLimiter();
   const fetchRateLimiter = new RateLimiter();
@@ -531,7 +552,7 @@ async function fetchAllPrices(sessionId: string): Promise<void> {
   let completed = 0;
 
   setStatus({ state: "fetching", progress: `0/${total}`, valid: true });
-  console.log(`[verisium-trade] Starting price fetch for ${total} gems...`);
+  console.log(`[verisium-trade] Starting price fetch for ${total} gems in ${league}...`);
 
   for (const gem of allGems) {
     let retries = 0;
@@ -539,7 +560,7 @@ async function fetchAllPrices(sessionId: string): Promise<void> {
 
     while (retries < MAX_RETRIES) {
       try {
-        price = await searchGem(sessionId, gem.name, gem.isSkill, searchRateLimiter, fetchRateLimiter);
+        price = await searchGem(sessionId, league, gem.name, gem.isSkill, searchRateLimiter, fetchRateLimiter);
         break;
       } catch (e: any) {
         if (e.message === "INVALID_SESSION") {
@@ -571,6 +592,7 @@ async function fetchAllPrices(sessionId: string): Promise<void> {
   const cacheData: CacheFile = {
     timestamp: Date.now(),
     sessionId,
+    league,
     prices: priceCache,
   };
 

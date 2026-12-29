@@ -319,50 +319,94 @@ function SorterTab({ savedDelay, savedBatch }: { savedDelay: number; savedBatch:
   );
 }
 
+interface ScannerState {
+  active: boolean;
+  volume: number;
+  lastItem: {
+    itemClass: string;
+    rarity: string;
+    baseLine: string;
+    matchCount: number;
+    required: number | null;
+    alarm: boolean;
+    modifiers: { kind: string; name: string | null; tier: number | null; lines: string[]; verdict: string }[];
+  } | null;
+}
+
 function ScannerTab() {
+  const [state, setState] = useState<ScannerState | null>(null);
+  const [volume, setVolume] = useState(0.5);
+
+  useEffect(() => {
+    (window.api as any).getScannerState().then((s: ScannerState) => {
+      setState(s);
+      setVolume(s.volume);
+    });
+    return (window.api as any).onScannerState(setState);
+  }, []);
+
+  const handleVolumeChange = (value: number) => {
+    setVolume(value);
+    (window.api as any).setScannerVolume(value);
+  };
+
+  const active = state?.active ?? false;
+  const item = state?.lastItem;
+
   return (
     <div className="tab-content">
-      <div className="field">
-        <span className="field__notice">⚠ This feature is not yet implemented</span>
+      <div className="field__row">
+        <button
+          className={`btn ${active ? "btn--danger" : "btn--primary"}`}
+          onClick={() => (window.api as any).toggleScanner()}
+        >
+          {active ? "Deactivate (F9)" : "Activate (F9)"}
+        </button>
+        <span className={`detection-status ${active ? "" : "detection-status--idle"}`}>
+          {active ? "Scanning" : "Off"}
+        </span>
       </div>
 
       <div className="field">
-        <label className="field__label">GraphQL Endpoint</label>
-        <input
-          type="text"
-          className="field__input field__input--wide"
-          defaultValue="http://localhost:4000/graphql"
-        />
-      </div>
-
-      <div className="field">
-        <label className="field__label">Match Threshold</label>
+        <label className="field__label">Alarm Volume</label>
         <div className="field__row">
           <input
-            type="number"
-            className="field__input"
-            defaultValue={2}
-            min={1}
-            max={10}
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={volume}
+            onChange={(e) => handleVolumeChange(Number(e.target.value))}
           />
-          <span className="field__unit">affixes</span>
+          <span className="field__unit">{Math.round(volume * 100)}%</span>
+          <button className="btn btn--sm" onClick={() => (window.api as any).testScannerAlarm()}>
+            Test
+          </button>
         </div>
       </div>
 
       <div className="field">
-        <label className="field__label">Top N per base type</label>
-        <input
-          type="number"
-          className="field__input"
-          defaultValue={10}
-          min={5}
-          max={30}
-        />
-      </div>
-
-      <div className="field__row">
-        <button className="btn btn--secondary">Fetch Data</button>
-        <button className="btn btn--primary">Start Scan (F9)</button>
+        <label className="field__label">Last Scanned Item</label>
+        {!item && <span className="field__sublabel">Hover an item in game while the scanner is on...</span>}
+        {item && (
+          <>
+            <span className="field__sublabel">
+              {item.baseLine} · {item.rarity} · {item.itemClass}
+              {item.required !== null && ` · ${item.matchCount}/${item.required} matches${item.alarm ? " (alarm)" : ""}`}
+            </span>
+            {item.modifiers.length === 0 && <span className="field__sublabel">No modifiers</span>}
+            {item.modifiers.map((mod, i) => (
+              <div key={i} className={`scan-mod scan-mod--${mod.verdict.replace(/ /g, "-")}`}>
+                <span className="scan-mod__tier">T{mod.tier ?? "–"}</span>
+                <div className="scan-mod__stats">
+                  {mod.lines.map((line, j) => <div key={j}>{line}</div>)}
+                  <div className="scan-mod__kind">{mod.kind}{mod.name && ` "${mod.name}"`}</div>
+                </div>
+                <span className="scan-mod__verdict">{mod.verdict}</span>
+              </div>
+            ))}
+          </>
+        )}
       </div>
     </div>
   );

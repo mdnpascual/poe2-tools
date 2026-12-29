@@ -1,0 +1,1518 @@
+{
+  "version": 1,
+  "defaults": {
+    "maxTier": 2,
+    "minMatches": {
+      "Magic": 2,
+      "Rare": 3
+    }
+  },
+  "minMatchesByClass": {
+    "Jewels": {
+      "Magic": 1,
+      "Rare": 2
+    }
+  },
+  "groups": {
+    "armourResistances": [
+      "+#% to Fire Resistance",
+      "+#% to Cold Resistance",
+      "+#% to Lightning Resistance",
+      "+#% to Chaos Resistance"
+    ],
+    "addedDamage": [
+      "Adds # to # Physical Damage",
+      "Adds # to # Fire Damage",
+      "Adds # to # Cold Damage",
+      "Adds # to # Lightning Damage"
+    ],
+    "elementalDamage": [
+      "#% increased Fire Damage",
+      "#% increased Cold Damage",
+      "#% increased Lightning Damage"
+    ]
+  },
+  "rules": [
+    {
+      "itemClass": "Amulets",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "+# to Level of all {any} Skills",
+        "+# to Spirit",
+        "+# to maximum Life",
+        "#% increased Rarity of Items found",
+        "#% increased maximum Energy Shield",
+        "#% increased Critical Hit Chance",
+        "+#% to Fire Resistance",
+        "+# to all Attributes",
+        "+# to maximum Energy Shield",
+        "#% increased Spell Damage",
+        "#% increased Armour",
+        "#% increased Evasion Rating",
+        "+# to Strength",
+        "+#% to Cold Resistance",
+        "+#% to Lightning Resistance",
+        "+# to maximum Mana",
+        "#% increased Cast Speed",
+        "#% increased Critical Damage Bonus",
+        "+#% to all Elemental Resistances",
+        "+#% to Chaos Resistance",
+        "#% increased maximum Life",
+        "+# to Dexterity",
+        "+# to Intelligence"
+      ],
+      "suggested": [
+        "Gain # Darkness on Hit with Chaos Skills",
+        "Grants Skill: Impurity",
+        "#% increased Global Armour, Evasion and Energy Shield",
+        "+#% to Maximum Quality",
+        "+#% to Quality of all Skills",
+        "#% increased Energy Shield from Equipped Body Armour",
+        "#% increased Armour from Equipped Body Armour",
+        "#% increased Skill Speed",
+        "#% increased Evasion Rating from Equipped Body Armour",
+        "Recover #% of maximum Life on Kill"
+      ]
+    },
+    {
+      "itemClass": "Belts",
+      "affixes": [
+        "+# to maximum Life",
+        "+#% to Cold Resistance",
+        "+#% to Fire Resistance",
+        "+#% to Lightning Resistance",
+        "+# to Armour",
+        "+# to maximum Mana",
+        "+# to Strength",
+        "+#% to Chaos Resistance",
+        "Minions deal #% increased Damage with Command Skills",
+        "Minions have #% increased Area of Effect"
+      ],
+      "suggested": [
+        "Grants Skill: Purity of Fire",
+        "#% of Fire Damage taken Recouped as Life",
+        "#% increased Explicit Resistance Modifier magnitudes",
+        "+#% to Fire and Chaos Resistances",
+        "#% increased effect of Archon Buffs on you",
+        "+#% to Cold and Chaos Resistances",
+        "+#% to Lightning and Chaos Resistances",
+        "Charms gain # charges per Second"
+      ]
+    },
+    {
+      "itemClass": "Body Armours",
+      "defences": [
+        "Armour",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "+# to Spirit",
+        "#% increased Armour and Energy Shield",
+        "+# to Armour",
+        "+# to maximum Energy Shield"
+      ]
+    },
+    {
+      "itemClass": "Body Armours",
+      "defences": [
+        "Armour",
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "#% increased Armour and Evasion",
+        "+# to Armour",
+        "+# to Evasion Rating",
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "+# to Spirit",
+        "#% reduced Attribute Requirements",
+        "+# to Dexterity",
+        "+# to Strength"
+      ]
+    },
+    {
+      "itemClass": "Body Armours",
+      "defences": [
+        "Armour"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Armour",
+        "+# to maximum Life",
+        "+# to Armour",
+        "+#% of Armour also applies to Elemental Damage",
+        "+# to Spirit",
+        "+# to Strength"
+      ],
+      "suggested": [
+        "#% reduced Armour Break taken",
+        "#% of Physical Damage from Hits taken as Chaos Damage"
+      ]
+    },
+    {
+      "itemClass": "Body Armours",
+      "defences": [
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "+# to maximum Energy Shield",
+        "#% increased Energy Shield",
+        "+# to Spirit",
+        "+# to Intelligence",
+        "+# to maximum Life",
+        "#% increased maximum Energy Shield",
+        "#% increased Energy Shield Recharge Rate"
+      ],
+      "suggested": [
+        "Grants Skill: Heart of Ice",
+        "+#% to Fire and Chaos Resistances",
+        "#% reduced effect of Curses on you",
+        "Corrupted Blood cannot be inflicted on you"
+      ]
+    },
+    {
+      "itemClass": "Body Armours",
+      "defences": [
+        "Evasion",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Evasion and Energy Shield",
+        "+# to Evasion Rating",
+        "+# to maximum Energy Shield",
+        "+# to maximum Life",
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "+# to Spirit",
+        "#% increased Energy Shield Recharge Rate",
+        "+# to Intelligence"
+      ],
+      "suggested": [
+        "Gain #% of maximum Life as Extra maximum Energy Shield",
+        "#% increased Runic Ward",
+        "Hits have #% reduced Critical Hit Chance against you",
+        "+#% to Cold and Chaos Resistances",
+        "+#% to Lightning and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Body Armours",
+      "defences": [
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Evasion Rating",
+        "+# to Evasion Rating",
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "+# to Spirit",
+        "+# to maximum Life",
+        "+# to Dexterity"
+      ],
+      "suggested": [
+        "+#% to Cold and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Boots",
+      "defences": [
+        "Armour",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Movement Speed",
+        "+# to maximum Life",
+        "#% increased Armour and Energy Shield",
+        "+# to Armour",
+        "+# to maximum Energy Shield",
+        "#% increased effect of Socketed Items",
+        "#% increased Rarity of Items found",
+        "+# to Strength"
+      ],
+      "suggested": [
+        "#% increased effect of Socketed Augment Items",
+        "+# to Dexterity and Intelligence"
+      ]
+    },
+    {
+      "itemClass": "Boots",
+      "defences": [
+        "Armour",
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Movement Speed",
+        "+# to maximum Life",
+        "#% increased Armour and Evasion",
+        "+#% of Armour also applies to Elemental Damage",
+        "#% increased Armour and Energy Shield",
+        "+# to Stun Threshold",
+        "#% increased Rarity of Items found",
+        "+# to Armour",
+        "+# to Evasion Rating",
+        "+# to Strength",
+        "Gain Deflection Rating equal to #% of Evasion Rating"
+      ],
+      "suggested": [
+        "Immune to Chill",
+        "+#% to Fire and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Boots",
+      "defences": [
+        "Armour"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Movement Speed",
+        "+# to maximum Life",
+        "#% increased Armour",
+        "#% increased Rarity of Items found",
+        "+#% of Armour also applies to Elemental Damage",
+        "+# to Armour",
+        "+# to Strength"
+      ],
+      "suggested": [
+        "Immune to Chill",
+        "#% increased effect of Socketed Augment Items",
+        "+# to Spirit"
+      ]
+    },
+    {
+      "itemClass": "Boots",
+      "defences": [
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Movement Speed",
+        "#% increased Energy Shield",
+        "+# to maximum Energy Shield",
+        "+# to maximum Life",
+        "+# to maximum Mana",
+        "#% increased Rarity of Items found",
+        "+# to Intelligence",
+        "#% increased maximum Energy Shield",
+        "#% increased Energy Shield Recharge Rate"
+      ],
+      "suggested": [
+        "Immune to Chill",
+        "Cannot be Frozen",
+        "#% increased effect of Socketed Augment Items",
+        "+#% to Cold and Chaos Resistances",
+        "+#% to Fire and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Boots",
+      "defences": [
+        "Evasion",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Movement Speed",
+        "+# to maximum Life",
+        "#% increased Evasion and Energy Shield",
+        "+# to Stun Threshold",
+        "+# to Evasion Rating",
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "#% increased Rarity of Items found",
+        "+# to Dexterity",
+        "+# to maximum Energy Shield",
+        "+# to Intelligence"
+      ],
+      "suggested": [
+        "Grants Skill: Decompose",
+        "Immune to Chill",
+        "Cannot be Frozen",
+        "#% increased Runic Ward"
+      ]
+    },
+    {
+      "itemClass": "Boots",
+      "defences": [
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Movement Speed",
+        "+# to maximum Life",
+        "#% increased Evasion Rating",
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "+# to Evasion Rating",
+        "+# to Dexterity"
+      ],
+      "suggested": [
+        "+#% to Cold and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Bows",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "#% increased Attack Speed",
+        "+# to Level of all {any} Skills",
+        "Bow Attacks have +#% Surpassing chance to fire an additional Projectile",
+        "#% increased Critical Hit Chance",
+        "+#% Surpassing chance to fire an additional Arrow",
+        "+#% to Critical Hit Chance"
+      ],
+      "suggested": [
+        "Companions have #% increased Attack Speed"
+      ]
+    },
+    {
+      "itemClass": "Bucklers",
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Evasion Rating",
+        "+# to Evasion Rating",
+        "+# to maximum Life",
+        "#% increased Block chance",
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "+# to Dexterity",
+        "+#% to all Maximum Elemental Resistances"
+      ]
+    },
+    {
+      "itemClass": "Charms",
+      "affixes": [
+        "#% increased Charges gained",
+        "#% increased Duration",
+        "Also grants # Guard",
+        "Recover # Life when Used",
+        "#% increased maximum Charges",
+        "#% reduced Charges per use",
+        "Recover # Mana when Used",
+        "#% Chance to gain a charge when you kill an enemy",
+        "Gains # Charges per Second",
+        "#% increased Charges",
+        "#% Chance to gain a Charges when you kill an enemy"
+      ],
+      "suggested": [
+        "Charms gain # charges per Second"
+      ]
+    },
+    {
+      "itemClass": "Crossbows",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "+# to Level of all {any} Skills",
+        "Gain # Life per enemy killed",
+        "+#% to Critical Hit Chance",
+        "Leeches #% of Physical Damage as Life",
+        "#% increased Attack Speed"
+      ],
+      "suggested": [
+        "#% chance to gain Onslaught on Killing Hits with this Weapon",
+        "Grenades have #% chance to activate a second time"
+      ]
+    },
+    {
+      "itemClass": "Daggers",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "#% increased Attack Speed",
+        "#% increased Critical Hit Chance",
+        "+# to Level of all {any} Skills",
+        "Causes #% increased Stun Buildup",
+        "+#% to Critical Damage Bonus",
+        "+# to Intelligence",
+        "#% increased Magnitude of Damaging Ailments you inflict",
+        "#% increased Elemental Damage with Attacks",
+        "+# to Dexterity",
+        "Leeches #% of Physical Damage as Life",
+        "Leeches #% of Physical Damage as Mana",
+        "+#% to Critical Hit Chance",
+        "Gain # Life per enemy killed",
+        "+# to Maximum Darkness",
+        "Gain # Mana per enemy killed",
+        "Grants # Life per Enemy Hit"
+      ],
+      "suggested": [
+        "Trigger Engulf In Darkness on Hit with Chaos Skills",
+        "Trigger Toxic Pustule when you Poison an enemy",
+        "Ambushing Hits inflict Corrupted Blood equal to #% of Damage",
+        "Trigger Impaling Blade when you Heavy Stun an enemy",
+        "Gain #% of Damage as Extra Physical Damage",
+        "You can apply +# Maximum Impales on targets",
+        "#% increased Cost Efficiency of Attacks"
+      ]
+    },
+    {
+      "itemClass": "Foci",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "+# to Level of all {any} Skills",
+        "+# to maximum Energy Shield",
+        "#% increased Energy Shield",
+        "+# to maximum Mana",
+        "#% increased Spell Damage",
+        "#% increased Critical Hit Chance for Spells",
+        "#% increased maximum Energy Shield",
+        "#% increased Critical Spell Damage Bonus",
+        "#% increased Spell Physical Damage",
+        "#% increased Cast Speed",
+        "#% increased Chaos Damage",
+        "+#% to Lightning Resistance",
+        "#% increased Mana Regeneration Rate",
+        "+# to Intelligence",
+        "+# to Stun Threshold",
+        "+#% to all Elemental Resistances",
+        "+#% to Chaos Resistance",
+        "+#% to Cold Resistance",
+        "+#% to Fire Resistance"
+      ],
+      "suggested": [
+        "Gain #% of Elemental Damage as Extra Cold Damage",
+        "+#% to Lightning and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Gloves",
+      "defences": [
+        "Armour",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances",
+        "addedDamage"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "#% increased Armour and Energy Shield",
+        "+# to Armour",
+        "+# to maximum Energy Shield",
+        "+# to Dexterity",
+        {
+          "text": "+# to Level of all {any} Skills",
+          "maxTier": 1
+        },
+        "#% increased Curse Magnitudes",
+        "+# to maximum Mana",
+        "+# to Strength",
+        "#% increased Attack Speed",
+        "#% increased Critical Hit Chance"
+      ],
+      "suggested": [
+        "+# to Strength and Dexterity",
+        "+#% to Cold and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Gloves",
+      "defences": [
+        "Armour",
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances",
+        "addedDamage"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "#% increased Attack Speed",
+        {
+          "text": "+# to Level of all {any} Skills",
+          "maxTier": 1
+        },
+        "+#% of Armour also applies to Elemental Damage",
+        "Leeches #% of Physical Damage as Life",
+        "Leech #% of Physical Attack Damage as Life",
+        "#% increased Armour and Evasion",
+        "#% increased Rarity of Items found",
+        "+# to Armour",
+        "+# to Evasion Rating",
+        "#% increased Armour",
+        "+# to Dexterity",
+        "+# to maximum Mana"
+      ]
+    },
+    {
+      "itemClass": "Gloves",
+      "defences": [
+        "Armour"
+      ],
+      "include": [
+        "armourResistances",
+        "addedDamage"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "#% increased Armour",
+        {
+          "text": "+# to Level of all {any} Skills",
+          "maxTier": 1
+        },
+        "+# to Armour",
+        "+#% of Armour also applies to Elemental Damage",
+        "#% increased Attack Speed",
+        "#% increased Rarity of Items found",
+        "+# to Strength",
+        "#% increased Critical Hit Chance",
+        "+# to Dexterity",
+        "+# to maximum Mana",
+        "#% increased Armour and Evasion",
+        "#% increased Projectile Damage",
+        "#% increased Projectile Speed",
+        "Gain # Rage on Melee Hit"
+      ],
+      "suggested": [
+        "#% increased effect of Socketed Augment Items",
+        "+#% to Lightning and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Gloves",
+      "defences": [
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances",
+        "addedDamage"
+      ],
+      "affixes": [
+        "+# to maximum Energy Shield",
+        "#% increased Energy Shield",
+        "+# to maximum Life",
+        {
+          "text": "+# to Level of all {any} Skills",
+          "maxTier": 1
+        },
+        "#% increased Critical Hit Chance",
+        "+# to maximum Mana",
+        "+# to Intelligence",
+        "#% increased Rarity of Items found",
+        "#% increased Attack Speed",
+        "#% increased Critical Damage Bonus",
+        "#% increased maximum Energy Shield",
+        "#% increased Projectile Damage",
+        "#% increased Projectile Speed",
+        "Gain # Mana per enemy killed",
+        "+# to Dexterity",
+        "#% chance to Pierce an Enemy",
+        "#% increased Cast Speed",
+        "Gain # Life per enemy killed",
+        "Leech #% of Physical Attack Damage as Mana"
+      ],
+      "suggested": [
+        "#% increased effect of Socketed Augment Items",
+        "#% chance to Gain Arcane Surge when you deal a Critical Hit",
+        "#% increased Magnitude of Ailments you inflict"
+      ]
+    },
+    {
+      "itemClass": "Gloves",
+      "defences": [
+        "Evasion",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances",
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Attack Speed",
+        "+# to maximum Life",
+        "#% increased Critical Hit Chance",
+        "#% increased Evasion and Energy Shield",
+        {
+          "text": "+# to Level of all {any} Skills",
+          "maxTier": 1
+        },
+        "#% increased Rarity of Items found",
+        "#% increased Critical Damage Bonus",
+        "#% increased Magnitude of Poison you inflict",
+        "+# to maximum Mana",
+        "Leech #% of Physical Attack Damage as Mana",
+        "#% increased Duration of Damaging Ailments on Enemies",
+        "#% increased Magnitude of Ailments you inflict",
+        "#% increased Projectile Speed",
+        "#% increased Withered Magnitude",
+        "+# to Evasion Rating",
+        "+# to maximum Energy Shield",
+        "Gain # Mana per enemy killed"
+      ],
+      "suggested": [
+        "+#% to Fire and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Gloves",
+      "defences": [
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances",
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Attack Speed",
+        "+# to maximum Life",
+        "#% increased Evasion Rating",
+        "#% increased Rarity of Items found",
+        "+# to Dexterity",
+        "+# to Evasion Rating",
+        {
+          "text": "+# to Level of all {any} Skills",
+          "maxTier": 1
+        },
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "#% increased Critical Damage Bonus",
+        "#% increased Critical Hit Chance",
+        "Gain # Life per Enemy Hit with Attacks",
+        "#% increased Projectile Damage",
+        "+# to maximum Mana",
+        "Damage Penetrates #% Elemental Resistances",
+        "Gain # Mana per enemy killed"
+      ]
+    },
+    {
+      "itemClass": "Helmets",
+      "defences": [
+        "Armour",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Armour and Energy Shield",
+        "#% increased Rarity of Items found",
+        "+# to Intelligence",
+        "+# to maximum Life",
+        "+# to Armour",
+        "+# to maximum Energy Shield"
+      ]
+    },
+    {
+      "itemClass": "Helmets",
+      "defences": [
+        "Armour",
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "#% increased Armour and Evasion",
+        "#% increased Critical Hit Chance",
+        "+# to Armour",
+        "+# to Evasion Rating",
+        "#% increased Rarity of Items found",
+        "+#% of Armour also applies to Elemental Damage",
+        "+# to Dexterity",
+        "# Life Regeneration per second",
+        "+# to Intelligence",
+        "+# to maximum Mana",
+        "+# to Maximum Rage",
+        "Gain Deflection Rating equal to #% of Evasion Rating"
+      ],
+      "suggested": [
+        "#% increased Runic Ward"
+      ]
+    },
+    {
+      "itemClass": "Helmets",
+      "defences": [
+        "Armour"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Armour",
+        "+# to maximum Life",
+        "+# to Armour",
+        "+#% of Armour also applies to Elemental Damage",
+        "#% increased Rarity of Items found",
+        "# Life Regeneration per second",
+        "+# to maximum Mana",
+        "+# to Strength",
+        "#% increased Critical Hit Chance",
+        "+# to all attributes"
+      ],
+      "suggested": [
+        "+#% of Armour also applies to Chaos Damage"
+      ]
+    },
+    {
+      "itemClass": "Helmets",
+      "defences": [
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Energy Shield",
+        "+# to maximum Energy Shield",
+        "+# to maximum Life",
+        "#% increased Critical Hit Chance",
+        "+# to maximum Mana",
+        "#% increased Rarity of Items found",
+        "+# to Intelligence",
+        "# Life Regeneration per second",
+        "#% increased Energy Shield Recharge Rate",
+        "#% increased maximum Energy Shield",
+        "+# to Level of all {any} Skills",
+        "#% reduced Attribute Requirements",
+        "#% increased Light Radius"
+      ],
+      "suggested": [
+        "#% increased Archon Buff duration",
+        "+#% to Fire and Chaos Resistances"
+      ]
+    },
+    {
+      "itemClass": "Helmets",
+      "defences": [
+        "Evasion",
+        "Energy Shield"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Rarity of Items found",
+        "+# to maximum Life",
+        "#% increased Evasion and Energy Shield",
+        "#% increased Critical Hit Chance",
+        "#% increased Light Radius",
+        "+# to Evasion Rating",
+        "+# to maximum Energy Shield",
+        "+# to maximum Mana",
+        "+# to Maximum Rage",
+        "+# to Level of all {any} Skills"
+      ],
+      "suggested": [
+        "#% increased Runic Ward"
+      ]
+    },
+    {
+      "itemClass": "Helmets",
+      "defences": [
+        "Evasion"
+      ],
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "#% increased Evasion Rating",
+        "+# to Evasion Rating",
+        "+# to Level of all {any} Skills",
+        "Gain Deflection Rating equal to #% of Evasion Rating",
+        "#% increased Critical Hit Chance",
+        "+# to Intelligence",
+        "+# to maximum Mana",
+        "#% increased Rarity of Items found",
+        "#% increased Spirit Reservation Efficiency of Skills"
+      ]
+    },
+    {
+      "itemClass": "Life Flasks",
+      "affixes": [
+        "#% increased Amount Recovered",
+        "#% increased maximum Charges",
+        "#% reduced Charges per use",
+        "#% increased Charges"
+      ]
+    },
+    {
+      "itemClass": "Mana Flasks",
+      "affixes": [
+        "#% increased Amount Recovered",
+        "#% increased maximum Charges",
+        "#% reduced Charges per use",
+        "#% increased Charges"
+      ]
+    },
+    {
+      "itemClass": "One Hand Maces",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "#% increased Elemental Damage with Attacks",
+        "+# to Level of all {any} Skills",
+        "Causes #% increased Stun Buildup",
+        "#% increased Attack Speed",
+        "#% reduced Attribute Requirements",
+        "+# to Maximum Rage",
+        "+# to Strength",
+        "Gain # Life per enemy killed",
+        "Grants # Life per Enemy Hit",
+        "#% Surpassing chance for Slam Skills you use yourself to cause an Aftershock",
+        "Leeches #% of Physical Damage as Mana",
+        "#% increased Critical Hit Chance",
+        "#% increased Light Radius",
+        "+#% to Critical Damage Bonus",
+        "+#% to Critical Hit Chance"
+      ],
+      "suggested": [
+        "#% chance for Skills to retain #% of Glory on use",
+        "#% reduced Attack Speed",
+        "Gain #% of Damage as Extra Physical Damage",
+        "#% increased Damage against Enemies with Fully Broken Armour",
+        "Break Armour equal to #% of Physical Damage dealt",
+        "Empowered Attacks deal #% increased Damage",
+        "Warcries Empower an additional Attack"
+      ]
+    },
+    {
+      "itemClass": "One Hand Swords",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Critical Hit Chance",
+        "#% increased Physical Damage",
+        "+# to Dexterity",
+        "#% increased Attack Speed",
+        "+# to Level of all {any} Skills",
+        "+#% to Critical Hit Chance"
+      ]
+    },
+    {
+      "itemClass": "Quivers",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "+# to Level of all {any} Skills",
+        "#% increased Damage with Bow Skills",
+        "#% increased Attack Speed",
+        "#% increased Projectile Speed",
+        "+# to Dexterity",
+        "#% increased Critical Damage Bonus for Attack Damage",
+        "#% increased Critical Hit Chance for Attacks",
+        "Bow Attacks have +#% Surpassing chance to fire an additional Projectile"
+      ]
+    },
+    {
+      "itemClass": "Rings",
+      "include": [
+        "elementalDamage",
+        "addedDamage"
+      ],
+      "affixes": [
+        "+# to maximum Life",
+        "+#% to Fire Resistance",
+        "+#% to Lightning Resistance",
+        "#% increased Rarity of Items found",
+        "+#% to Cold Resistance",
+        "+# to maximum Mana",
+        "+#% to Chaos Resistance",
+        "+#% to all Elemental Resistances",
+        "#% increased Cast Speed",
+        "+# to Evasion Rating",
+        "+# to Strength",
+        "#% increased Mana Regeneration Rate",
+        "Leech #% of Physical Attack Damage as Mana",
+        "+# to Dexterity",
+        "+# to all Attributes",
+        "+# to Intelligence",
+        "Leech #% of Physical Attack Damage as Life",
+        "#% increased Chaos Damage",
+        "#% increased maximum Mana",
+        "#% increased Spell Damage",
+        "#% increased Light Radius",
+        "# Life Regeneration per second",
+        "#% increased Attack Speed",
+        "#% increased Critical Hit Chance for Spells",
+        "Gain # Mana per enemy killed",
+        "Gain # Life per enemy killed",
+        "#% increased Mana Cost Efficiency of Spells",
+        "+#% to Fire and Chaos Resistances",
+        "#% increased effect of Arcane Surge on you",
+        "Minions have #% increased Critical Hit Chance",
+        "#% increased Critical Spell Damage Bonus",
+        "+#% to Cold and Chaos Resistances",
+        "Minions have #% increased Critical Damage Bonus",
+        "#% to Maximum Quality",
+        "Minions deal #% increased Damage",
+        "Minions have #% increased Attack and Cast Speed"
+      ],
+      "suggested": [
+        "#% increased Skill Speed while in Storm Skills you use yourself",
+        "Break #% of Armour on Heavy Stunning an Enemy",
+        "+#% to Maximum Quality",
+        "Spell Skills have #% increased Area of Effect",
+        "#% increased Attack Damage while on Low Life",
+        "#% increased Skill Effect Duration",
+        "+# to Dexterity and Intelligence",
+        "+# to Strength and Intelligence",
+        "+#% to Lightning and Chaos Resistances",
+        "Minions deal #% increased Damage if you've Hit Recently",
+        "Remnants you create have #% increased effect",
+        "#% increased Curse Magnitudes",
+        "#% increased Freeze Buildup if you've consumed an Power Charge Recently",
+        "#% increased Magnitude of Shock if you've consumed a Frenzy Charge Recently",
+        "#% increased Spell Damage while on Full Energy Shield",
+        "Remnants can be collected from #% further away"
+      ]
+    },
+    {
+      "itemClass": "Sceptres",
+      "affixes": [
+        "#% increased Spirit",
+        "+# to Intelligence",
+        "+# to Level of all {any} Skills",
+        "+# to maximum Mana",
+        "Allies in your Presence have #% increased Attack Speed",
+        "Allies in your Presence have #% increased Cast Speed",
+        "Allies in your Presence deal # to # added Attack Lightning Damage",
+        "Allies in your Presence have #% increased Critical Damage Bonus",
+        "#% increased Mana Regeneration Rate",
+        "#% increased Presence Area of Effect",
+        "Allies in your Presence deal #% increased Damage",
+        "Allies in your Presence have #% increased Critical Hit Chance",
+        "Allies in your Presence have +#% to all Elemental Resistances",
+        "#% increased Light Radius",
+        "Allies in your Presence deal # to # added Attack Cold Damage",
+        "Allies in your Presence deal # to # added Attack Fire Damage",
+        "Allies in your Presence deal # to # added Attack Physical Damage"
+      ],
+      "suggested": [
+        "Aura Skills have #% increased Magnitudes"
+      ]
+    },
+    {
+      "itemClass": "Shields",
+      "include": [
+        "armourResistances"
+      ],
+      "affixes": [
+        "#% increased Armour",
+        "#% increased Block chance",
+        "+# to Armour",
+        "+# to maximum Life",
+        "#% additional Physical Damage Reduction",
+        "+# to Strength",
+        "+#% of Armour also applies to Elemental Damage",
+        "+#% to all Maximum Elemental Resistances",
+        "# to # Physical Thorns damage",
+        "+# to Stun Threshold",
+        "+#% to Maximum Fire Resistance",
+        "+# to Evasion Rating",
+        "+# to maximum Energy Shield",
+        "#% increased Armour and Evasion",
+        "#% increased Armour and Energy Shield"
+      ]
+    },
+    {
+      "itemClass": "Spears",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Attack Speed",
+        "#% increased Physical Damage",
+        "#% increased Critical Hit Chance",
+        "+# to Level of all {any} Skills",
+        "+#% to Critical Hit Chance"
+      ]
+    },
+    {
+      "itemClass": "Staves",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "+# to Level of all {any} Skills",
+        "#% increased Cast Speed",
+        "#% increased Critical Hit Chance for Spells",
+        "#% more Spell Damage",
+        "Gain #% of Damage as Extra Fire Damage",
+        "#% increased Spell Damage",
+        "+# to maximum Mana",
+        "Gain #% of Damage as Extra Cold Damage",
+        "Gain #% of Damage as Extra Lightning Damage",
+        "#% increased Mana Regeneration Rate",
+        "#% increased Spell Physical Damage",
+        "#% reduced Attribute Requirements",
+        "+# to Intelligence",
+        "Gain # Life per enemy killed",
+        "#% increased Critical Spell Damage Bonus",
+        "#% increased Exposure Effect",
+        "#% increased Freeze Buildup",
+        "#% increased chance to Shock",
+        "#% increased Curse Magnitudes",
+        "#% increased Withered Magnitude",
+        "Gain # Mana per enemy killed"
+      ],
+      "suggested": [
+        "Gain #% of Elemental Damage as Extra Cold Damage",
+        "#% chance to gain Nature's Archon when your Plants Overgrow",
+        "Gain #% of Damage as Extra Chaos Damage",
+        "#% increased Spell Damage per # maximum Mana"
+      ]
+    },
+    {
+      "itemClass": "Talismans",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "+# to Level of all {any} Skills",
+        "#% increased Attack Speed",
+        "Leeches #% of Physical Damage as Life",
+        "#% reduced Attribute Requirements",
+        "+# to Intelligence",
+        "#% increased Critical Hit Chance",
+        "Gain # Mana per enemy killed",
+        "Generate # Glory when you kill an enemy",
+        "+#% to Critical Hit Chance"
+      ],
+      "suggested": [
+        "#% chance to gain Onslaught on Killing Hits with this Weapon",
+        "Companions have #% increased Attack Speed"
+      ]
+    },
+    {
+      "itemClass": "Traps",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "+# to Level of all {any} Skills",
+        "#% increased Attack Speed",
+        "+# to Dexterity",
+        "+#% to Critical Hit Chance"
+      ],
+      "suggested": [
+        "#% Surpassing chance to extract an additional Impale"
+      ]
+    },
+    {
+      "itemClass": "Two Hand Maces",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Attack Speed",
+        "+# to Level of all {any} Skills",
+        "Leeches #% of Physical Damage as Life",
+        "#% increased Physical Damage",
+        "+# to Maximum Rage",
+        "Gain # Life per enemy killed",
+        "Gain #% of Damage as Extra Fire Damage"
+      ],
+      "suggested": [
+        "#% reduced Attack Speed"
+      ]
+    },
+    {
+      "itemClass": "Two Hand Swords",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "+# to Level of all {any} Skills",
+        "+# to Maximum Rage",
+        "#% increased Attack Speed",
+        "+# to Accuracy Rating",
+        "#% increased Elemental Damage with Attacks",
+        "Leeches #% of Physical Damage as Life",
+        "#% reduced Attribute Requirements",
+        "Gain # Mana per enemy killed",
+        "#% increased Stun Buildup",
+        "+# to Strength",
+        "Causes #% increased Stun Buildup",
+        "Gain # Life per enemy killed",
+        "#% increased Critical Hit Chance",
+        "+#% to Critical Damage Bonus",
+        "Generate # Glory when you kill an enemy",
+        "+#% to Critical Hit Chance"
+      ],
+      "suggested": [
+        "Strikes deal Splash Damage",
+        "Trigger Blood Pool when your Sand Disks expire",
+        "Your Sand Disks are Vampiric",
+        "Trigger Impaling Blade when you Heavy Stun an enemy",
+        "Gain #% of Damage as Extra Physical Damage",
+        "#% increased Damage if you have used a skill from Ready Stance Recently"
+      ]
+    },
+    {
+      "itemClass": "Wands",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "+# to Level of all {any} Skills",
+        "#% increased Spell Damage",
+        "#% increased Cast Speed",
+        "Gain #% of Damage as Extra Fire Damage",
+        "#% increased Critical Hit Chance for Spells",
+        "+# to maximum Mana",
+        "Gain #% of Damage as Extra Lightning Damage",
+        "Gain # Life per enemy killed",
+        "Gain #% of Damage as Extra Cold Damage",
+        "#% increased Chaos Damage",
+        "#% more Spell Damage",
+        "Gain #% of Elemental Damage as Extra Cold Damage",
+        "#% increased chance to Shock",
+        "#% increased Curse Magnitudes",
+        "#% increased Exposure Effect",
+        "#% increased Decay inflicted",
+        "#% increased Flammability Magnitude",
+        "#% increased Freeze Buildup",
+        "#% increased Mana Cost Efficiency",
+        "#% increased Mana Regeneration Rate",
+        "#% reduced Attribute Requirements",
+        "+# to Intelligence",
+        "+# to maximum number of Elemental Infusions",
+        "Gain # Mana per enemy killed"
+      ],
+      "suggested": [
+        "#% increased Elemental Damage"
+      ]
+    },
+    {
+      "itemClass": "Quarterstaves",
+      "include": [
+        "addedDamage"
+      ],
+      "affixes": [
+        "+# to Level of all {any} Skills",
+        "+#% to Critical Hit Chance",
+        "#% increased Elemental Damage with Attacks",
+        "#% increased Physical Damage",
+        "#% increased Attack Speed",
+        "#% increased Critical Hit Chance",
+        "+# to Dexterity",
+        "Gain # Mana per enemy killed"
+      ],
+      "suggested": [
+        "Gain #% of Damage as Extra Physical Damage"
+      ]
+    },
+    {
+      "itemClass": "Jewels",
+      "base": "Diamond",
+      "extends": [
+        "Ruby",
+        "Emerald",
+        "Sapphire"
+      ],
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "Minions have #% increased maximum Life"
+      ]
+    },
+    {
+      "itemClass": "Jewels",
+      "base": "Emerald",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "#% increased Attack Speed",
+        "#% increased Critical Damage Bonus",
+        "#% increased Attack Damage",
+        "#% increased Damage with Bows",
+        "#% increased Impale Magnitude",
+        "Damaging Ailments deal damage #% faster",
+        "#% increased Elemental Damage",
+        "#% increased Evasion Rating",
+        "#% increased Damage with Ambushing Skills",
+        "#% increased Damage with Crossbows",
+        "#% increased Damage with Spears",
+        "#% increased Magnitude of Ailments you inflict",
+        "#% increased Magnitude of Shock you inflict",
+        "#% increased Pin Buildup",
+        "#% increased Movement Speed",
+        "#% increased Shock Duration",
+        "Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree",
+        "#% increased amount of Mana Leeched",
+        "#% increased chance to inflict Ailments",
+        "#% increased Critical Hit Chance for Attacks",
+        "#% increased Crossbow Reload speed",
+        "#% increased Damage with Hits against Rare and Unique Enemies",
+        "#% increased Effect of Suffixes",
+        "#% increased Life Flask Charges gained",
+        "#% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+        "#% increased Projectile Damage",
+        "#% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds",
+        "#% increased Trap Damage",
+        "Damage Penetrates #% Lightning Resistance",
+        "#% increased Accuracy Rating",
+        "#% increased Attack Speed with Bows",
+        "#% increased Attack Speed with Crossbows",
+        "#% increased Cooldown Recovery Rate",
+        "#% increased Critical Damage Bonus for Attack Damage",
+        "#% increased Effect of Prefixes",
+        "#% increased Hazard Damage",
+        "#% increased Magnitude of Poison you inflict",
+        "#% reduced Slowing Potency of Debuffs on You",
+        "Debuffs on you expire #% faster",
+        "Fragment Skills deal #% increased Damage",
+        "Projectiles have #% chance to Chain an additional time from terrain"
+      ],
+      "suggested": [
+        "Minions deal #% increased Damage",
+        "#% increased Armour",
+        "#% increased maximum Energy Shield"
+      ]
+    },
+    {
+      "itemClass": "Jewels",
+      "base": "Ruby",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "#% increased Skill Effect Duration",
+        "Gain # Rage on Melee Hit",
+        "#% increased Melee Damage",
+        "+#% to Maximum Fire Resistance",
+        "#% increased Stun Buildup",
+        "#% increased Armour",
+        "#% increased Attack Damage",
+        "#% increased Damage against Enemies with Fully Broken Armour",
+        "#% increased Damage while Shapeshifted",
+        "#% increased Damage with Maces",
+        "#% increased Damage with Swords",
+        "#% increased Elemental Damage",
+        "Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree",
+        "#% increased Area of Effect",
+        "#% increased Critical Damage Bonus",
+        "#% increased Presence Area of Effect",
+        "#% increased Stun Threshold",
+        "#% increased Block chance",
+        "#% increased Sand Disk Travel Distance",
+        "#% increased Stun Buildup with Maces",
+        "#% increased Totem Placement speed",
+        "Damage Penetrates #% Fire Resistance",
+        "#% increased amount of Life Leeched",
+        "#% increased Ignite Magnitude",
+        "+# to Maximum Rage",
+        "Minions have #% increased Area of Effect",
+        "#% increased Armour, Evasion and Energy Shield from Equipped Shield",
+        "#% increased Damage with Plant Skills",
+        "#% increased Damage with Warcries",
+        "#% increased Flammability Magnitude",
+        "#% increased Global Physical Damage",
+        "#% increased Life Regeneration rate",
+        "#% increased Skill Speed while Shapeshifted",
+        "#% increased Thorns damage",
+        "#% increased Totem Life",
+        "#% increased Warcry Cooldown Recovery Rate",
+        "Banner Skills have #% increased Duration",
+        "Empowered Attacks deal #% increased Damage"
+      ],
+      "suggested": [
+        "#% increased Strength",
+        "#% increased maximum Energy Shield"
+      ]
+    },
+    {
+      "itemClass": "Jewels",
+      "base": "Sapphire",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "#% increased maximum Energy Shield",
+        "#% increased Critical Damage Bonus",
+        "#% increased Spell Damage",
+        "#% increased Cast Speed",
+        "#% increased Damage with Plant Skills",
+        "#% increased Critical Spell Damage Bonus",
+        "#% increased Elemental Damage",
+        "#% increased Critical Hit Chance for Spells",
+        "Recover #% of maximum Mana on Kill",
+        "#% faster start of Energy Shield Recharge",
+        "#% increased Area of Effect",
+        "Recover #% of maximum Life on Kill",
+        "#% increased Chaos Damage",
+        "#% increased Critical Hit Chance",
+        "Minions deal #% increased Damage",
+        "Minions have #% increased Attack and Cast Speed",
+        "#% faster Curse Activation",
+        "#% increased Effect of Suffixes",
+        "#% increased Mana Regeneration Rate",
+        "#% of Damage taken Recouped as Life",
+        "Minions have #% increased Critical Damage Bonus",
+        "Add #% of maximum Energy Shield to your Stun Threshold",
+        "#% increased Ignite Magnitude",
+        "#% increased Magnitude of Ailments you inflict",
+        "#% of Damage is taken from Mana before Life",
+        "Meta Skills gain #% increased Energy",
+        "#% increased Curse Magnitudes",
+        "#% increased Skill Effect Duration",
+        "+#% to Maximum Fire Resistance",
+        "Triggered Spells deal #% increased Spell Damage",
+        "#% increased Damage while Shapeshifted",
+        "#% increased Damage with Daggers",
+        "#% increased Energy Shield from Equipped Focus",
+        "#% increased Freeze Buildup",
+        "Add #% of maximum Energy Shield to your Ailment Threshold",
+        "Hazards have #% Surpassing Chance to Rearm",
+        "Shades have #% increased maximum Life",
+        "#% increased chance to inflict Ailments",
+        "#% increased Energy Shield Recharge Rate",
+        "#% increased Magnitude of Shock you inflict",
+        "#% increased Presence Area of Effect",
+        "Damage Penetrates #% Cold Resistance",
+        "Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree",
+        "Offering Skills have #% increased Duration",
+        "#% increased Armour",
+        "#% increased Attack Damage",
+        "#% increased Chill Duration on Enemies",
+        "#% increased Damage with Ambushing Skills",
+        "#% increased Evasion Rating",
+        "#% increased Freeze Threshold",
+        "#% increased Skill Speed while Shapeshifted",
+        "#% increased Trap Damage",
+        "+#% to Maximum Cold Resistance",
+        "Debuffs on you expire #% faster"
+      ],
+      "suggested": [
+        "#% increased Intelligence",
+        "Damage Penetrates #% Lightning Resistance",
+        "#% increased chance to inflict Bleeding",
+        "#% increased Magnitude of Bleeding you inflict",
+        "Aura Skills have #% increased Magnitudes",
+        "Damage Penetrates #% Fire Resistance"
+      ]
+    },
+    {
+      "itemClass": "Jewels",
+      "base": "Time-Lost Emerald",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "#% increased Critical Damage Bonus",
+        "#% increased Pin Buildup",
+        "Upgrades Radius to Medium",
+        "#% increased Projectile Damage",
+        "#% increased Damage with Ambushing Skills",
+        "#% increased Flask Effect Duration",
+        "#% increased Impale Magnitude",
+        "#% increased Magnitude of Ailments you inflict",
+        "#% increased Poison Duration",
+        "#% reduced Effect of Small Passive Skills in Radius",
+        "#% Surpassing chance to extract an additional Impale",
+        "Damaging Ailments deal damage #% faster",
+        "Fragment Skills deal #% increased Damage",
+        "Upgrades Radius to Large",
+        "#% increased Attack Speed",
+        "#% increased Critical Damage Bonus for Attack Damage",
+        "#% increased Critical Hit Chance for Attacks"
+      ]
+    },
+    {
+      "itemClass": "Jewels",
+      "base": "Time-Lost Ruby",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "#% increased Effect of Small Passive Skills in Radius",
+        "#% increased Armour",
+        "Gain # Rage on Melee Hit",
+        "#% increased Damage against Enemies with Fully Broken Armour",
+        "#% increased Damage with Maces",
+        "#% reduced Effect of Small Passive Skills in Radius",
+        "Damage Penetrates #% Fire Resistance",
+        "Sand Disks have #% increased Area of Effect",
+        "Upgrades Radius to Large",
+        "#% increased amount of Life Leeched",
+        "#% increased Life Regeneration rate",
+        "#% increased Stun Threshold",
+        "Minions have #% additional Physical Damage Reduction",
+        "Minions have #% increased maximum Life",
+        "Upgrades Radius to Medium"
+      ]
+    },
+    {
+      "itemClass": "Jewels",
+      "base": "Time-Lost Sapphire",
+      "include": [
+        "elementalDamage"
+      ],
+      "affixes": [
+        "#% increased Critical Damage Bonus",
+        "#% reduced Effect of Small Passive Skills in Radius",
+        "Upgrades Radius to Large",
+        "#% increased chance to inflict Ailments",
+        "#% increased Critical Hit Chance",
+        "#% increased Critical Hit Chance for Spells",
+        "#% increased Critical Spell Damage Bonus",
+        "#% increased Effect of Notable Passive Skills in Radius",
+        "#% increased maximum Energy Shield",
+        "#% increased Spell Damage",
+        "#% increased Chaos Damage",
+        "#% increased Elemental Damage",
+        "#% increased Magnitude of Ailments you inflict",
+        "#% increased Skill Effect Duration",
+        "Damaging Ailments deal damage #% faster",
+        "Gain # Rage on Melee Hit",
+        "Minions have #% increased Critical Damage Bonus",
+        "Minions have #% increased Critical Hit Chance",
+        "Upgrades Radius to Very Large"
+      ],
+      "suggested": [
+        "#% of Damage taken Recouped as Life"
+      ]
+    }
+  ]
+}

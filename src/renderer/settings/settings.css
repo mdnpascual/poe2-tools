@@ -643,3 +643,39 @@
   font-size: 11px;
   white-space: nowrap;
 }
+
+/* Scanner tab */
+.scan-mod {
+  display: flex;
+  gap: 10px;
+  padding: 4px 8px;
+  background: #222;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #e5e7eb;
+}
+.scan-mod__tier {
+  min-width: 24px;
+  color: #fbbf24;
+  font-weight: 600;
+}
+.scan-mod__stats {
+  flex: 1;
+}
+.scan-mod__kind {
+  color: #6b7280;
+  font-size: 11px;
+}
+.scan-mod__verdict {
+  color: #9ca3af;
+  white-space: nowrap;
+}
+.scan-mod--match .scan-mod__verdict {
+  color: #22c55e;
+}
+.scan-mod--tier-too-low .scan-mod__verdict {
+  color: #f59e0b;
+}
+.scan-mod--ignored {
+  opacity: 0.5;
+}
