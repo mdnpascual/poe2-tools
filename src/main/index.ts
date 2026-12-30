@@ -32,7 +32,7 @@ import { loadSettings, saveSettings, AppSettings, BuffConfig } from "./settings"
 import { BuffTracker } from "./buffs/buff-tracker";
 import { startPriceFetcher, getPriceCache } from "./pricing/price-fetcher";
 import { readRewardPanel, getPanelBounds } from "./pricing/ocr-reader";
-import { matchPrices } from "./pricing/price-matcher";
+import { matchPrices, parseGemName } from "./pricing/price-matcher";
 import {
   startVerisiumFetcher,
   updateSessionId,
@@ -337,9 +337,7 @@ async function triggerPriceCheck() {
 
     const priceRows = matches.map((m) => {
       // Check if this is a Skill: or Support: line for verisium pricing
-      const skillMatch = m.name.match(/^Skill(?:\s+Level\s+\d+)?:?\s+(.+)$/i);
-      const supportMatch = m.name.match(/^Support:?\s+(.+)$/i);
-      const gemName = skillMatch?.[1]?.trim() || supportMatch?.[1]?.trim();
+      const gemName = parseGemName(m.name);
 
       if (gemName) {
         // This is a verisium gem — use trade API price (fuzzy match to handle OCR noise)
