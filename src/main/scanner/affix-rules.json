@@ -1,18 +1,91 @@
 {
-  "version": 1,
+  "version": 2,
   "defaults": {
     "maxTier": 2,
-    "minMatches": {
+    "minPoints": {
       "Magic": 2,
       "Rare": 3
+    },
+    "singleAffixMinPoints": {
+      "Magic": 1
     }
   },
-  "minMatchesByClass": {
+  "minPointsByClass": {
     "Jewels": {
       "Magic": 1,
       "Rare": 2
     }
   },
+  "scoring": [
+    {
+      "affixes": [
+        "+# to Level of all {any} Skills",
+        "+# to maximum Life"
+      ],
+      "maxTier": 1,
+      "points": 2
+    },
+    {
+      "itemClasses": [
+        "Bows",
+        "Crossbows",
+        "Daggers",
+        "One Hand Maces",
+        "One Hand Swords",
+        "Quarterstaves",
+        "Spears",
+        "Talismans",
+        "Traps",
+        "Two Hand Maces",
+        "Two Hand Swords"
+      ],
+      "affixes": [
+        "#% increased Physical Damage",
+        "Adds # to # Physical Damage",
+        "#% increased Attack Speed",
+        "#% increased Critical Hit Chance",
+        "+#% to Critical Hit Chance"
+      ],
+      "maxTier": 1,
+      "points": 2
+    },
+    {
+      "itemClasses": [
+        "Staves",
+        "Wands"
+      ],
+      "affixes": [
+        "#% increased Spell Damage",
+        "#% increased Cast Speed",
+        "#% chance for {any} Skills to fire # additional Projectiles"
+      ],
+      "maxTier": 1,
+      "points": 2
+    },
+    {
+      "itemClasses": [
+        "Body Armours",
+        "Boots",
+        "Gloves",
+        "Helmets",
+        "Shields"
+      ],
+      "affixes": [
+        "+#% of Armour also applies to Elemental Damage"
+      ],
+      "maxTier": 1,
+      "points": 2
+    },
+    {
+      "itemClasses": [
+        "Boots"
+      ],
+      "affixes": [
+        "#% increased Movement Speed"
+      ],
+      "points": 2
+    }
+  ],
   "groups": {
     "armourResistances": [
       "+#% to Fire Resistance",
@@ -115,7 +188,8 @@
         "+# to Spirit",
         "#% increased Armour and Energy Shield",
         "+# to Armour",
-        "+# to maximum Energy Shield"
+        "+# to maximum Energy Shield",
+        "+#% of Armour also applies to Elemental Damage"
       ]
     },
     {
@@ -136,7 +210,8 @@
         "+# to Spirit",
         "#% reduced Attribute Requirements",
         "+# to Dexterity",
-        "+# to Strength"
+        "+# to Strength",
+        "+#% of Armour also applies to Elemental Damage"
       ]
     },
     {
@@ -248,7 +323,8 @@
         "+# to maximum Energy Shield",
         "#% increased effect of Socketed Items",
         "#% increased Rarity of Items found",
-        "+# to Strength"
+        "+# to Strength",
+        "+#% of Armour also applies to Elemental Damage"
       ],
       "suggested": [
         "#% increased effect of Socketed Augment Items",
@@ -392,7 +468,8 @@
         "Bow Attacks have +#% Surpassing chance to fire an additional Projectile",
         "#% increased Critical Hit Chance",
         "+#% Surpassing chance to fire an additional Arrow",
-        "+#% to Critical Hit Chance"
+        "+#% to Critical Hit Chance",
+        "#% increased Elemental Damage with Attacks"
       ],
       "suggested": [
         "Companions have #% increased Attack Speed"
@@ -443,7 +520,8 @@
         "Gain # Life per enemy killed",
         "+#% to Critical Hit Chance",
         "Leeches #% of Physical Damage as Life",
-        "#% increased Attack Speed"
+        "#% increased Attack Speed",
+        "#% increased Critical Hit Chance"
       ],
       "suggested": [
         "#% chance to gain Onslaught on Killing Hits with this Weapon",
@@ -539,7 +617,8 @@
         "+# to maximum Mana",
         "+# to Strength",
         "#% increased Attack Speed",
-        "#% increased Critical Hit Chance"
+        "#% increased Critical Hit Chance",
+        "+#% of Armour also applies to Elemental Damage"
       ],
       "suggested": [
         "+# to Strength and Dexterity",
@@ -729,7 +808,8 @@
         "+# to Intelligence",
         "+# to maximum Life",
         "+# to Armour",
-        "+# to maximum Energy Shield"
+        "+# to maximum Energy Shield",
+        "+#% of Armour also applies to Elemental Damage"
       ]
     },
     {
@@ -920,7 +1000,9 @@
         "+# to Dexterity",
         "#% increased Attack Speed",
         "+# to Level of all {any} Skills",
-        "+#% to Critical Hit Chance"
+        "+#% to Critical Hit Chance",
+        "#% increased Elemental Damage with Attacks"
+
       ]
     },
     {
@@ -1070,6 +1152,10 @@
       ],
       "affixes": [
         "+# to Level of all {any} Skills",
+        {
+          "text": "#% chance for {any} Skills to fire # additional Projectiles",
+          "maxTier": 1
+        },
         "#% increased Cast Speed",
         "#% increased Critical Hit Chance for Spells",
         "#% more Spell Damage",
@@ -1112,8 +1198,10 @@
         "+# to Intelligence",
         "#% increased Critical Hit Chance",
         "Gain # Mana per enemy killed",
+        "Gain # Life per enemy killed",
         "Generate # Glory when you kill an enemy",
-        "+#% to Critical Hit Chance"
+        "+#% to Critical Hit Chance",
+        "+#% to Critical Damage Bonus"
       ],
       "suggested": [
         "#% chance to gain Onslaught on Killing Hits with this Weapon",
@@ -1130,7 +1218,10 @@
         "+# to Level of all {any} Skills",
         "#% increased Attack Speed",
         "+# to Dexterity",
-        "+#% to Critical Hit Chance"
+        "+#% to Critical Hit Chance",
+        "#% increased Critical Hit Chance",
+        "#% to Critical Damage Bonus",
+        "#% increased Elemental Damage with Attacks"
       ],
       "suggested": [
         "#% Surpassing chance to extract an additional Impale"
@@ -1148,7 +1239,9 @@
         "#% increased Physical Damage",
         "+# to Maximum Rage",
         "Gain # Life per enemy killed",
-        "Gain #% of Damage as Extra Fire Damage"
+        "Gain #% of Damage as Extra Fire Damage",
+        "#% increased Critical Hit Chance",
+        "+#% to Critical Hit Chance"
       ],
       "suggested": [
         "#% reduced Attack Speed"
@@ -1194,6 +1287,10 @@
       ],
       "affixes": [
         "+# to Level of all {any} Skills",
+        {
+          "text": "#% chance for {any} Skills to fire # additional Projectiles",
+          "maxTier": 1
+        },
         "#% increased Spell Damage",
         "#% increased Cast Speed",
         "Gain #% of Damage as Extra Fire Damage",
@@ -1234,6 +1331,7 @@
         "#% increased Physical Damage",
         "#% increased Attack Speed",
         "#% increased Critical Hit Chance",
+        "+#% to Critical Damage Bonus",
         "+# to Dexterity",
         "Gain # Mana per enemy killed"
       ],

@@ -326,10 +326,10 @@ interface ScannerState {
     itemClass: string;
     rarity: string;
     baseLine: string;
-    matchCount: number;
+    score: number;
     required: number | null;
     alarm: boolean;
-    modifiers: { kind: string; name: string | null; tier: number | null; lines: string[]; verdict: string }[];
+    modifiers: { kind: string; name: string | null; tier: number | null; lines: string[]; verdict: string; points: number }[];
   } | null;
 }
 
@@ -392,7 +392,7 @@ function ScannerTab() {
           <>
             <span className="field__sublabel">
               {item.baseLine} · {item.rarity} · {item.itemClass}
-              {item.required !== null && ` · ${item.matchCount}/${item.required} matches${item.alarm ? " (alarm)" : ""}`}
+              {item.required !== null && ` · ${item.score}/${item.required} points${item.alarm ? " (alarm)" : ""}`}
             </span>
             {item.modifiers.length === 0 && <span className="field__sublabel">No modifiers</span>}
             {item.modifiers.map((mod, i) => (
@@ -402,7 +402,7 @@ function ScannerTab() {
                   {mod.lines.map((line, j) => <div key={j}>{line}</div>)}
                   <div className="scan-mod__kind">{mod.kind}{mod.name && ` "${mod.name}"`}</div>
                 </div>
-                <span className="scan-mod__verdict">{mod.verdict}</span>
+                <span className="scan-mod__verdict">{mod.verdict}{mod.points > 0 && ` · ${mod.points} pt${mod.points > 1 ? "s" : ""}`}</span>
               </div>
             ))}
           </>

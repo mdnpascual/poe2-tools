@@ -55,10 +55,11 @@ https://github.com/user-attachments/assets/8eed2570-5e5c-48e4-ab6a-a0a401478508
 Plays a sound and lists the matching affixes when you hover an item with enough good modifiers. Press F9 to turn it on, then sweep the mouse over your stash.
 
 - Copies the hovered item once each time the mouse stops on something new, and only while PoE2 is focused
-- Counts desirable affixes at Tier 2 or better: magic items need 2, rare items need 3 (jewels need 1 and 2)
+- Scores desirable affixes at Tier 2 or better, 1 point each: magic items need 2 points (1 if they only have one affix, not counting implicits), rare items need 3 (jewels need 1 and 2)
+- Key affixes score 2 points at Tier 1: skill levels, maximum life, physical damage/attack speed/critical chance on martial weapons, spell damage/cast speed/additional projectiles on wands and staves (additional projectiles count at Tier 1 only), and armour applying to elemental damage. Movement speed on boots scores 2 at Tier 1 or 2
 - The Scanner tab shows every modifier of the last item and why it did or didn't count
 - Turns itself off when another macro starts
-- The affix lists live in `src/main/scanner/affix-rules.json`
+- The affix lists and scoring live in `src/main/scanner/affix-rules.json`
 
 Scanning replaces whatever is on your clipboard. English game client only.
 
